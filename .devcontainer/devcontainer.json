@@ -1,0 +1,21 @@
+{
+  "name": "clocktopus",
+  "build": { "dockerfile": "Dockerfile" },
+  "remoteUser": "node",
+  "postCreateCommand": "pnpm install --frozen-lockfile",
+  "forwardPorts": [5173, 4173],
+  "containerEnv": { "NODE_OPTIONS": "--dns-result-order=ipv4first" },
+  "portsAttributes": {
+    "5173": { "label": "Vite dev", "onAutoForward": "notify" },
+    "4173": { "label": "Vite preview", "onAutoForward": "notify" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "oxc.oxc-vscode",
+        "bradlc.vscode-tailwindcss",
+        "styled-components.vscode-styled-components"
+      ]
+    }
+  }
+}
